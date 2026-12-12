@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf8f1;
+  --foreground: #1a211d;
+  --card: #ffffff;
+  --card-foreground: #1a211d;
+  --primary: #133a29;
+  --primary-foreground: #fbf8f1;
+  --accent: #c69214;
+  --accent-foreground: #1f1600;
+  --muted: #f2ece0;
+  --muted-foreground: #4e5b53;
+  --border: #e5dfd3;
+  --ring: #c69214;
+  --success: #1b6e43;
+  --destructive: #b3261e;
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Ruled ledger paper used for calculator workings */
+.ledger-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2.375rem,
+    var(--border) 2.375rem,
+    var(--border) 2.4375rem
+  );
+}
+
+.prose-ledger h1,
+.prose-ledger h2,
+.prose-ledger h3 {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  color: var(--primary);
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+  line-height: 1.3;
+}
+.prose-ledger h1 { font-size: 1.5rem; }
+.prose-ledger h2 { font-size: 1.25rem; }
+.prose-ledger h3 { font-size: 1.075rem; }
+.prose-ledger p { margin: 0.5rem 0; line-height: 1.65; }
+.prose-ledger ul,
+.prose-ledger ol { margin: 0.5rem 0; padding-left: 1.25rem; line-height: 1.6; }
+.prose-ledger ul { list-style: disc; }
+.prose-ledger ol { list-style: decimal; }
+.prose-ledger li { margin: 0.2rem 0; }
+.prose-ledger strong { color: var(--primary); font-weight: 700; }
+.prose-ledger code {
+  background: var(--muted);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
+}
+.prose-ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose-ledger th {
+  text-align: left;
+  background: var(--muted);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 0.5rem 0.625rem;
+  border-bottom: 2px solid var(--primary);
+}
+.prose-ledger td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+}
+.prose-ledger > *:first-child { margin-top: 0; }
