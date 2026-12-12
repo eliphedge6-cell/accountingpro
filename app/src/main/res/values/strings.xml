@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">AccountPro AI</string>
+    <string name="app_tagline">Your Personal AI Accounting Tutor</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tutor">AI Tutor</string>
+    <string name="nav_courses">Courses</string>
+    <string name="nav_practice">Exams</string>
+    <string name="nav_more">Toolkit</string>
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_notes">AI Notes</string>
+    <string name="nav_solver">Doc Solver</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_subscription">Plan</string>
+    <string name="nav_admin">Admin</string>
+</resources>

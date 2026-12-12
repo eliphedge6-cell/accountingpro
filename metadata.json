@@ -1,0 +1,6 @@
+{
+  "name": "AccountPro AI",
+  "description": "Personal AI accounting tutor, step-by-step accounting calculator, exam practice centre, study planner, and learning community for accounting students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Accounting student profile, learning metrics, bookmarks, and plan status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student full or preferred name." },
+        "email": { "type": "string", "format": "email", "description": "Student email address (PII, owner/admin only)." },
+        "institution": { "type": "string", "description": "School, university, polytechnic, or exam body." },
+        "department": { "type": "string", "description": "Academic department or track." },
+        "academicLevel": { "type": "string", "enum": ["SECONDARY", "UNIVERSITY", "POLYTECHNIC", "COLLEGE_OF_ED", "PROFESSIONAL"] },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO_PREVIEW"] },
+        "dailyGoalMinutes": { "type": "integer" },
+        "studyMinutesToday": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "aiCallsToday": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "completedLessonIds": { "type": "array" },
+        "bookmarkedLessonIds": { "type": "array" },
+        "difficultTopics": { "type": "array" },
+        "achievements": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "displayName", "email", "institution", "department",
+        "academicLevel", "planTier", "dailyGoalMinutes", "studyMinutesToday",
+        "streakDays", "aiCallsToday", "lastActiveDate", "completedLessonIds",
+        "bookmarkedLessonIds", "difficultTopics", "achievements", "createdAt", "updatedAt"
+      ]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "AI-generated lecture notes, summaries, flashcards, and study guides saved by a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "mode": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "topic", "mode", "content", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Completed examination practice session record and score analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examBody": { "type": "string" },
+        "level": { "type": "string" },
+        "course": { "type": "string" },
+        "topic": { "type": "string" },
+        "mode": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "feedbackSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "examBody", "level", "course", "topic", "mode",
+        "totalQuestions", "correctCount", "scorePercent", "durationSeconds",
+        "feedbackSummary", "createdAt"
+      ]
+    },
+    "StudyPlanItem": {
+      "title": "StudyPlanItem",
+      "description": "Weekly study timetable task or upcoming examination milestone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "targetDateLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "examMilestone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "subject", "dayOfWeek", "timeSlot",
+        "targetDateLabel", "durationMinutes", "completed", "examMilestone",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Public student community academic question, study group post, or weekly challenge.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorLevel": { "type": "string" },
+        "category": { "type": "string" },
+        "studyGroup": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "replyCount": { "type": "integer" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "authorLevel", "category", "studyGroup",
+        "title", "body", "replyCount", "flagged", "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityReply": {
+      "title": "CommunityReply",
+      "description": "Peer academic reply under a community discussion post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorLevel": { "type": "string" },
+        "body": { "type": "string" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorLevel", "body", "flagged", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Flagged community content report for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CustomCourseLesson": {
+      "title": "CustomCourseLesson",
+      "description": "Administrator-published accounting lesson or curriculum module.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "workedExample": { "type": "string" },
+        "level": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "subject", "topic", "title", "summary", "content", "workedExample",
+        "level", "published", "createdBy", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated student profile and study metrics."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Owner-isolated saved AI notes and flashcards."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Owner-isolated exam practice attempts."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanItem" },
+      "description": "Owner-isolated study planner tasks and exam milestones."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Shared student community posts."
+    },
+    "/community_posts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/CommunityReply" },
+      "description": "Replies on community posts."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Moderation reports visible to reporter and administrators."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CustomCourseLesson" },
+      "description": "Admin-managed supplemental accounting lessons."
+    }
+  }
+}
